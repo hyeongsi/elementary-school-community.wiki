@@ -3,11 +3,12 @@
 
 ```sql
 
+
+DROP TABLE comments;
 DROP TABLE board;
 DROP TABLE member;
 DROP TABLE board_type;
 DROP TABLE school;
-DROP TABLE comments;
 
 CREATE SEQUENCE seq_board;
 CREATE SEQUENCE seq_school;
@@ -69,9 +70,6 @@ ADD CONSTRAINT fk_board_member foreign KEY(member_id) references member (member_
 
 ALTER TABLE board 
 ADD CONSTRAINT fk_board_type foreign KEY(board_type_id) references board_type (board_type_id) ON DELETE CASCADE;
-
-ALTER TABLE comments 
-ADD CONSTRAINT fk_comments foreign KEY(parent_comment_id) references comments (comment_id) ON DELETE CASCADE;
 
 ALTER TABLE comments 
 ADD CONSTRAINT fk_comments foreign KEY(parent_comment_id) references comments (comment_id) ON DELETE CASCADE;
