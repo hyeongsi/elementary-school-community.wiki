@@ -1,4 +1,5 @@
-![캡처](https://github.com/hyeongsi/elementary-school-community/assets/71202869/21762f22-32f8-49b8-9392-028b9421f717)
+![image](https://github.com/hyeongsi/elementary-school-community/assets/71202869/6712f2df-52f7-481b-9294-72bfbbf37806)
+
 
 ```sql
 
@@ -22,6 +23,7 @@ CREATE TABLE board (
 CREATE TABLE school (
 	school_id	number	primary key,
 	ATPT_OFCDC_SC_CODE	varchar2(3)	NOT NULL,
+	SD_SCHUL_CODE number NOT NULL,
 	ATPT_OFCDC_SC_NM	varchar2(100)	NOT NULL,
 	SCHUL_NM	varchar2(100)	NOT NULL,
 	HMPG_ADRES	varchar2(100)	NULL,
