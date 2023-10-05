@@ -9,6 +9,12 @@ DROP TABLE member;
 DROP TABLE comments;
 DROP TABLE board_type;
 
+CREATE SEQUENCE seq_board
+CREATE SEQUENCE seq_school
+CREATE SEQUENCE seq_member
+CREATE SEQUENCE seq_comments 
+CREATE SEQUENCE board_type 
+
 CREATE TABLE board (
 	board_id number primary key,
 	title	varchar2(200) NOT NULL,
