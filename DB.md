@@ -13,7 +13,7 @@ CREATE SEQUENCE seq_board;
 CREATE SEQUENCE seq_school;
 CREATE SEQUENCE seq_member;
 CREATE SEQUENCE seq_comments;
-CREATE SEQUENCE board_type;
+CREATE SEQUENCE seq_board_type;
 
 CREATE TABLE board (
 	board_id number primary key,
