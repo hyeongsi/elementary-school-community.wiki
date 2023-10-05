@@ -4,10 +4,10 @@
 ```sql
 
 DROP TABLE board;
-DROP TABLE school;
 DROP TABLE member;
-DROP TABLE comments;
 DROP TABLE board_type;
+DROP TABLE school;
+DROP TABLE comments;
 
 CREATE SEQUENCE seq_board;
 CREATE SEQUENCE seq_school;
