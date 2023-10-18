@@ -1,6 +1,5 @@
 
-![캡처](https://github.com/hyeongsi/elementary-school-community/assets/71202869/dcf0c313-d0e9-4926-90bb-996fae15cb41)
-
+![캡처](https://github.com/hyeongsi/elementary-school-community/assets/71202869/41004ad0-ff93-4c04-b7b6-cff7d7bb1fb9)
 
 
 ```sql
@@ -44,7 +43,7 @@ CREATE TABLE member (
 	userid	varchar2(20)	NOT NULL CONSTRAINT uq_member_userid UNIQUE,
 	passwd	varchar2(20)	NOT NULL,
 	name	varchar2(30)	NOT NULL,
-	email	VARCHAR(255)	NOT NULL CONSTRAINT uq_member_email UNIQUE,
+	email	VARCHAR(100)	NOT NULL CONSTRAINT uq_member_email UNIQUE,
 	SD_SCHUL_CODE	varchar2(20)	NOT NULL,
 	SCHUL_NM	varchar2(100)	NOT NULL,
   grade number NOT NULL,
