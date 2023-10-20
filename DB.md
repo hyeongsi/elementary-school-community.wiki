@@ -46,7 +46,7 @@ CREATE TABLE member (
 	email	VARCHAR(100)	NOT NULL CONSTRAINT uq_member_email UNIQUE,
 	SD_SCHUL_CODE	varchar2(20)	NOT NULL,
 	SCHUL_NM	varchar2(100)	NOT NULL,
-  grade number NOT NULL,
+  grade number,
   class number,
 	ATPT_OFCDC_SC_CODE	varchar2(3)	NOT NULL
 );
