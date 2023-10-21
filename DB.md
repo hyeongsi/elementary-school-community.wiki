@@ -1,39 +1,34 @@
 
-![캡처](https://github.com/hyeongsi/elementary-school-community/assets/71202869/33fce574-0512-4058-b6a6-95c5b7454826)
+![캡처](https://github.com/hyeongsi/elementary-school-community/assets/71202869/7a81eda2-a354-4839-b865-9bc1fd7867b9)
 
 
 ```sql
+
 
 DROP SEQUENCE seq_post;
 DROP SEQUENCE seq_member;
 DROP SEQUENCE seq_comments;
 DROP SEQUENCE seq_office_of_education;
 DROP SEQUENCE seq_board;
+DROP SEQUENCE seq_category;
 
 CREATE SEQUENCE seq_post;
 CREATE SEQUENCE seq_member;
 CREATE SEQUENCE seq_comments;
 CREATE SEQUENCE seq_office_of_education;
 CREATE SEQUENCE seq_board;
+CREATE SEQUENCE seq_category;
 
 DROP TABLE comments;
-DROP TABLE post;﻿
+DROP TABLE post;
+DROP TABLE category;﻿
+DROP TABLE board;
 DROP TABLE member;
 DROP TABLE office_of_education;
-DROP TABLE board;
 
-CREATE TABLE post (
-	post_id	number	PRIMARY KEY,
-	title	varchar2(200)	NOT NULL,
-	announcement_yn	varchar2(1)	DEFAULT '0'NOT NULL,
-	comments_yn	varchar2(1)	DEFAULT '1' NOT NULL,
-	view_cnt	number	DEFAULT 0 NOT NULL	,
-	good	number	DEFAULT 0 NOT NULL	,
-	write_time	date DEFAULT sysdate NOT NULL,
-	board_id	number	NOT NULL,
-  content varchar2(4000) NOT NULL,
-  CONSTRAINT ck_announcement_yn CHECK(announcement_yn IN ('0', '1')),
-  CONSTRAINT ck_comments_yn CHECK(comments_yn IN ('0', '1'))
+CREATE TABLE office_of_education (
+	ATPT_OFCDC_SC_CODE	varchar2(3)	PRIMARY KEY,
+	ATPT_OFCDC_SC_NM	varchar2(50)	NOT NULL
 );
 
 CREATE TABLE member (
@@ -46,26 +41,47 @@ CREATE TABLE member (
 	SCHUL_NM	varchar2(100)	NOT NULL,
   grade number,
   class number,
-	ATPT_OFCDC_SC_CODE	varchar2(3)	NOT NULL
+	ATPT_OFCDC_SC_CODE	varchar2(3)	NOT NULL,
+  CONSTRAINT fk_member_ATPT_OFCDC_SC_CODE foreign KEY(ATPT_OFCDC_SC_CODE) references office_of_education (ATPT_OFCDC_SC_CODE);
+);
+
+CREATE TABLE board (
+	board_id	number	PRIMARY KEY,
+	board_name	varchar2(100)	NOT NULL
+);
+
+CREATE TABLE category (
+	category_id	number	PRIMARY KEY,
+	category_name	varchar2(80)	NOT NULL,
+  board_id number NOT NULL,
+  CONSTRAINT fk_category_board_id foreign key(board_id) references board(board_id)
+);
+
+CREATE TABLE post (
+	post_id	number	PRIMARY KEY,
+	title	varchar2(200)	NOT NULL,
+	announcement_yn	varchar2(1)	DEFAULT '0'NOT NULL,
+	comments_yn	varchar2(1)	DEFAULT '1' NOT NULL,
+	view_cnt	number	DEFAULT 0 NOT NULL	,
+	good	number	DEFAULT 0 NOT NULL	,
+	write_time	date DEFAULT sysdate NOT NULL,
+	category_id	number	NOT NULL,
+  content varchar2(4000) NOT NULL,
+  member_id number NOT NULL,
+  CONSTRAINT ck_announcement_yn CHECK(announcement_yn IN ('0', '1')),
+  CONSTRAINT ck_comments_yn CHECK(comments_yn IN ('0', '1')),
+  CONSTRAINT fk_post_category_id foreign KEY(category_id) references category(category_id) ON DELETE CASCADE,
+  CONSTRAINT fk_member_member_id foreign KEY(member_id) references member (member_id) ON DELETE CASCADE
 );
 
 CREATE TABLE comments (
 	comment_id	number	PRIMARY KEY,
 	parent_comment_id	number	NULL,
 	member_id	number	NOT NULL,
-	post_id	number	NOT NULL
-);
-
-CREATE TABLE office_of_education (
-	ATPT_OFCDC_SC_CODE	varchar2(3)	PRIMARY KEY,
-	ATPT_OFCDC_SC_NM	varchar2(50)	NOT NULL
-);
-
-CREATE TABLE board (
-	board_id	number	PRIMARY KEY,
-	board_name	varchar2(100)	NOT NULL,
-	board_category	varchar2(50)	NOT NULL,
-	category_name	varchar2(200)	NULL
+	post_id	number	NOT NULL,
+  CONSTRAINT fk_comments_parent_member_id foreign KEY(parent_comment_id) references comments (comment_id) ON DELETE CASCADE,
+  CONSTRAINT fk_comments_member_id foreign KEY(member_id) references member (member_id) ON DELETE CASCADE,
+  CONSTRAINT fk_comments_post_id foreign KEY(post_id) references post (post_id) ON DELETE CASCADE
 );
 
 DROP TABLE school;
@@ -113,31 +129,9 @@ CREATE TABLE shcool_timetable (
    version   number   NOT NULL
 );
 
-ALTER TABLE post
-DROP CONSTRAINT fk_post_board_id;
-ALTER TABLE member
-DROP CONSTRAINT fk_member_ATPT_OFCDC_SC_CODE;
-ALTER TABLE comments 
-DROP CONSTRAINT fk_comments_parent_member_id;
-ALTER TABLE comments
-DROP CONSTRAINT fk_comments_member_id;
-ALTER TABLE comments
-DROP CONSTRAINT fk_comments_post_id;
-
-ALTER TABLE post 
-ADD CONSTRAINT fk_post_board_id foreign KEY(board_id) references board (board_id) ON DELETE CASCADE;
-ALTER TABLE member 
-ADD CONSTRAINT fk_member_ATPT_OFCDC_SC_CODE foreign KEY(ATPT_OFCDC_SC_CODE) references office_of_education (ATPT_OFCDC_SC_CODE);
-ALTER TABLE comments 
-ADD CONSTRAINT fk_comments_parent_member_id foreign KEY(parent_comment_id) references comments (comment_id) ON DELETE CASCADE;
-ALTER TABLE comments 
-ADD CONSTRAINT fk_comments_member_id foreign KEY(member_id) references member (member_id) ON DELETE CASCADE;
-ALTER TABLE comments 
-ADD CONSTRAINT fk_comments_post_id foreign KEY(post_id) references post (post_id) ON DELETE CASCADE;
-   
 ALTER TABLE board
 ADD CONSTRAINT uq_board_board_category UNIQUE (board_category);
-
+   
 DELETE FROM office_of_education;
 INSERT INTO office_of_education(ATPT_OFCDC_SC_CODE, ATPT_OFCDC_SC_NM )
   SELECT 'B10', '서울특별시' FROM DUAL UNION ALL 
@@ -160,24 +154,45 @@ INSERT INTO office_of_education(ATPT_OFCDC_SC_CODE, ATPT_OFCDC_SC_NM )
 SELECT * FROM office_of_education;
 
 DELETE FROM board;
-INSERT INTO board VALUES (seq_board.nextval, '서울특별시', 'B10', '자유게시판');
-INSERT INTO board VALUES (seq_board.nextval, '부산광역시', 'C10', '자유게시판');
-INSERT INTO board VALUES (seq_board.nextval, '대구광역시', 'D10', '자유게시판');
-INSERT INTO board VALUES (seq_board.nextval, '인천광역시', 'E10', '자유게시판');
-INSERT INTO board VALUES (seq_board.nextval, '광주광역시', 'F10', '자유게시판');
-INSERT INTO board VALUES (seq_board.nextval, '대전광역시', 'G10', '자유게시판');
-INSERT INTO board VALUES (seq_board.nextval, '울산광역시', 'H10', '자유게시판'); 
-INSERT INTO board VALUES (seq_board.nextval, '세종특별자치도', 'I10', '자유게시판');
-INSERT INTO board VALUES (seq_board.nextval, '경기도', 'J10', '자유게시판');
-INSERT INTO board VALUES (seq_board.nextval, '강원특별자치도', 'K10', '자유게시판');
-INSERT INTO board VALUES (seq_board.nextval, '충청북도', 'M10', '자유게시판');
-INSERT INTO board VALUES (seq_board.nextval, '충청남도', 'N10', '자유게시판');
-INSERT INTO board VALUES (seq_board.nextval, '전라북도', 'P10', '자유게시판');
-INSERT INTO board VALUES (seq_board.nextval, '전라남도', 'Q10', '자유게시판');
-INSERT INTO board VALUES (seq_board.nextval, '경상북도', 'R10', '자유게시판');
-INSERT INTO board VALUES (seq_board.nextval, '경상남도', 'S10', '자유게시판');
-INSERT INTO board VALUES (seq_board.nextval, '제주특별자치도', 'T10', '자유게시판');
+DELETE FROM category;
+INSERT INTO board VALUES (seq_board.nextval, '서울특별시');
+INSERT INTO category VALUES (seq_category.nextval, '자유게시판', seq_board.currval);
+INSERT INTO board VALUES (seq_board.nextval, '부산광역시');
+INSERT INTO category VALUES (seq_category.nextval, '자유게시판', seq_board.currval);
+INSERT INTO board VALUES (seq_board.nextval, '대구광역시');
+INSERT INTO category VALUES (seq_category.nextval, '자유게시판', seq_board.currval);
+INSERT INTO board VALUES (seq_board.nextval, '인천광역시');
+INSERT INTO category VALUES (seq_category.nextval, '자유게시판', seq_board.currval);
+INSERT INTO board VALUES (seq_board.nextval, '광주광역시');
+INSERT INTO category VALUES (seq_category.nextval, '자유게시판', seq_board.currval);
+INSERT INTO board VALUES (seq_board.nextval, '대전광역시');
+INSERT INTO category VALUES (seq_category.nextval, '자유게시판', seq_board.currval);
+INSERT INTO board VALUES (seq_board.nextval, '울산광역시');
+INSERT INTO category VALUES (seq_category.nextval, '자유게시판', seq_board.currval);
+INSERT INTO board VALUES (seq_board.nextval, '세종특별자치도');
+INSERT INTO category VALUES (seq_category.nextval, '자유게시판', seq_board.currval);
+INSERT INTO board VALUES (seq_board.nextval, '경기도');
+INSERT INTO category VALUES (seq_category.nextval, '자유게시판', seq_board.currval);
+INSERT INTO board VALUES (seq_board.nextval, '강원특별자치도');
+INSERT INTO category VALUES (seq_category.nextval, '자유게시판', seq_board.currval);
+INSERT INTO board VALUES (seq_board.nextval, '충청북도');
+INSERT INTO category VALUES (seq_category.nextval, '자유게시판', seq_board.currval);
+INSERT INTO board VALUES (seq_board.nextval, '충청남도');
+INSERT INTO category VALUES (seq_category.nextval, '자유게시판', seq_board.currval);
+INSERT INTO board VALUES (seq_board.nextval, '전라북도');
+INSERT INTO category VALUES (seq_category.nextval, '자유게시판', seq_board.currval);
+INSERT INTO board VALUES (seq_board.nextval, '전라남도');
+INSERT INTO category VALUES (seq_category.nextval, '자유게시판', seq_board.currval);
+INSERT INTO board VALUES (seq_board.nextval, '경상북도');
+INSERT INTO category VALUES (seq_category.nextval, '자유게시판', seq_board.currval);
+INSERT INTO board VALUES (seq_board.nextval, '경상남도');
+INSERT INTO category VALUES (seq_category.nextval, '자유게시판', seq_board.currval);
+INSERT INTO board VALUES (seq_board.nextval, '제주특별자치도');
+INSERT INTO category VALUES (seq_category.nextval, '자유게시판', seq_board.currval);
 SELECT * FROM board;
+SELECT * FROM category;
 
-COMMIT;
+desc post;
+
+commit;
 ```
