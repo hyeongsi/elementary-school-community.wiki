@@ -1,5 +1,5 @@
 
-![캡처](https://github.com/hyeongsi/elementary-school-community/assets/71202869/532891ae-8ae6-4337-80cd-d68424ded7dd)
+![캡처](https://github.com/hyeongsi/elementary-school-community/assets/71202869/33fce574-0512-4058-b6a6-95c5b7454826)
 
 
 ```sql
@@ -135,6 +135,9 @@ ADD CONSTRAINT fk_comments_member_id foreign KEY(member_id) references member (m
 ALTER TABLE comments 
 ADD CONSTRAINT fk_comments_post_id foreign KEY(post_id) references post (post_id) ON DELETE CASCADE;
    
+ALTER TABLE board
+ADD CONSTRAINT uq_board_board_category UNIQUE (board_category);
+
 DELETE FROM office_of_education;
 INSERT INTO office_of_education(ATPT_OFCDC_SC_CODE, ATPT_OFCDC_SC_NM )
   SELECT 'B10', '서울특별시' FROM DUAL UNION ALL 
