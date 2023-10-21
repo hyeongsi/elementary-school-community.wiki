@@ -156,5 +156,26 @@ INSERT INTO office_of_education(ATPT_OFCDC_SC_CODE, ATPT_OFCDC_SC_NM )
   SELECT 'T10', '제주특별자치도' FROM DUAL;
 SELECT * FROM office_of_education;
 
+DELETE FROM board;
+INSERT INTO board VALUES (seq_board.nextval, '서울특별시', 'B10', '자유게시판');
+INSERT INTO board VALUES (seq_board.nextval, '서울특별시', 'B10', '자유게시판');
+INSERT INTO board VALUES (seq_board.nextval, '부산광역시', 'C10', '자유게시판');
+INSERT INTO board VALUES (seq_board.nextval, '대구광역시', 'D10', '자유게시판');
+INSERT INTO board VALUES (seq_board.nextval, '인천광역시', 'E10', '자유게시판');
+INSERT INTO board VALUES (seq_board.nextval, '광주광역시', 'F10', '자유게시판');
+INSERT INTO board VALUES (seq_board.nextval, '대전광역시', 'G10', '자유게시판');
+INSERT INTO board VALUES (seq_board.nextval, '울산광역시', 'H10', '자유게시판'); 
+INSERT INTO board VALUES (seq_board.nextval, '세종특별자치도', 'I10', '자유게시판');
+INSERT INTO board VALUES (seq_board.nextval, '경기도', 'J10', '자유게시판');
+INSERT INTO board VALUES (seq_board.nextval, '강원특별자치도', 'K10', '자유게시판');
+INSERT INTO board VALUES (seq_board.nextval, '충청북도', 'M10', '자유게시판');
+INSERT INTO board VALUES (seq_board.nextval, '충청남도', 'N10', '자유게시판');
+INSERT INTO board VALUES (seq_board.nextval, '전라북도', 'P10', '자유게시판');
+INSERT INTO board VALUES (seq_board.nextval, '전라남도', 'Q10', '자유게시판');
+INSERT INTO board VALUES (seq_board.nextval, '경상북도', 'R10', '자유게시판');
+INSERT INTO board VALUES (seq_board.nextval, '경상남도', 'S10', '자유게시판');
+INSERT INTO board VALUES (seq_board.nextval, '제주특별자치도', 'T10', '자유게시판');
+SELECT * FROM board;
+
 COMMIT;
 ```
