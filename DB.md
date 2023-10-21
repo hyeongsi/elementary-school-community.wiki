@@ -156,4 +156,5 @@ INSERT INTO office_of_education(ATPT_OFCDC_SC_CODE, ATPT_OFCDC_SC_NM )
   SELECT 'T10', '제주특별자치도' FROM DUAL;
 SELECT * FROM office_of_education;
 
+COMMIT;
 ```
