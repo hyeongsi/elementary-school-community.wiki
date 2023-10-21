@@ -158,7 +158,6 @@ SELECT * FROM office_of_education;
 
 DELETE FROM board;
 INSERT INTO board VALUES (seq_board.nextval, '서울특별시', 'B10', '자유게시판');
-INSERT INTO board VALUES (seq_board.nextval, '서울특별시', 'B10', '자유게시판');
 INSERT INTO board VALUES (seq_board.nextval, '부산광역시', 'C10', '자유게시판');
 INSERT INTO board VALUES (seq_board.nextval, '대구광역시', 'D10', '자유게시판');
 INSERT INTO board VALUES (seq_board.nextval, '인천광역시', 'E10', '자유게시판');
