@@ -1,5 +1,5 @@
 
-![캡처](https://github.com/hyeongsi/elementary-school-community/assets/71202869/7a81eda2-a354-4839-b865-9bc1fd7867b9)
+![캡처](https://github.com/hyeongsi/elementary-school-community/assets/71202869/f247ab20-2b06-459d-84a2-c2be5eeef7fb)
 
 
 ```sql
