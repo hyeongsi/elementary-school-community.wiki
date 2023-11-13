@@ -5,6 +5,13 @@
 
 ```sql
 
+CREATE SEQUENCE SEQ_BOARD
+CREATE SEQUENCE SEQ_CATEGORY
+CREATE SEQUENCE SEQ_COMMENTS
+CREATE SEQUENCE SEQ_MEMBER
+CREATE SEQUENCE SEQ_OFFICE_OF_EDUCATION
+CREATE SEQUENCE SEQ_POST
+
 --------------------------------------------------------
 --  DDL for Table SCHOOL
 --------------------------------------------------------
