@@ -36,7 +36,8 @@ CREATE TABLE "SCHOOL"
 --------------------------------------------------------
 
 CREATE TABLE "POST" 
-(	"POST_ID" NUMBER, 
+(	
+  "POST_ID" NUMBER, 
   "TITLE" VARCHAR2(200 BYTE), 
   "VIEW_CNT" NUMBER DEFAULT 0, 
   "WRITE_TIME" DATE DEFAULT sysdate, 
@@ -51,7 +52,8 @@ CREATE TABLE "POST"
 --------------------------------------------------------
 
 CREATE TABLE "OFFICE_OF_EDUCATION" 
-(	"ATPT_OFCDC_SC_CODE" VARCHAR2(3 BYTE), 
+(	
+  "ATPT_OFCDC_SC_CODE" VARCHAR2(3 BYTE), 
   "ATPT_OFCDC_SC_NM" VARCHAR2(50 BYTE)
 ) ;
 
@@ -60,7 +62,8 @@ CREATE TABLE "OFFICE_OF_EDUCATION"
 --------------------------------------------------------
 
 CREATE TABLE "MEMBER_DATA" 
-(	"ID" VARCHAR2(50 BYTE), 
+(	
+  "ID" VARCHAR2(50 BYTE), 
   "PWD" VARCHAR2(70 BYTE), 
   "NAME" VARCHAR2(50 BYTE), 
   "EMAIL" VARCHAR2(150 BYTE), 
@@ -78,7 +81,8 @@ CREATE TABLE "MEMBER_DATA"
 --------------------------------------------------------
 
 CREATE TABLE "LIKETABLE" 
-(	"MEMBER_ID" VARCHAR2(50 BYTE), 
+(	
+  "MEMBER_ID" VARCHAR2(50 BYTE), 
   "POST_ID" NUMBER, 
   "GOOD" NUMBER DEFAULT 0
 ) ;
@@ -88,7 +92,8 @@ CREATE TABLE "LIKETABLE"
 --------------------------------------------------------
 
 CREATE TABLE "COMMENTS" 
-(	"COMMENT_ID" NUMBER, 
+(	
+  "COMMENT_ID" NUMBER, 
   "POST_ID" NUMBER, 
   "COMMENT_CONTENTS" VARCHAR2(200 BYTE), 
   "MEMBER_ID" VARCHAR2(50 BYTE), 
@@ -102,7 +107,8 @@ CREATE TABLE "COMMENTS"
 --------------------------------------------------------
 
 CREATE TABLE "CATEGORY" 
-(	"CATEGORY_ID" NUMBER, 
+(	
+  "CATEGORY_ID" NUMBER, 
   "CATEGORY_NAME" VARCHAR2(80 BYTE), 
   "BOARD_ID" NUMBER
 ) ;
@@ -112,7 +118,8 @@ CREATE TABLE "CATEGORY"
 --------------------------------------------------------
 
 CREATE TABLE "BOARD" 
-(	"BOARD_ID" NUMBER, 
+(	
+  "BOARD_ID" NUMBER, 
   "BOARD_NAME" VARCHAR2(100 BYTE)
 ) ;
 
