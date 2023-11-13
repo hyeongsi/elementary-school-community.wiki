@@ -5,195 +5,219 @@
 
 ```sql
 
+--------------------------------------------------------
+--  DDL for Table SCHOOL
+--------------------------------------------------------
 
-DROP SEQUENCE seq_post;
-DROP SEQUENCE seq_member;
-DROP SEQUENCE seq_comments;
-DROP SEQUENCE seq_office_of_education;
-DROP SEQUENCE seq_board;
-DROP SEQUENCE seq_category;
+CREATE TABLE "SCHOOL" 
+(	
+    "SD_SCHUL_CODE" VARCHAR2(10 BYTE), 
+    "ATPT_OFCDC_SC_CODE" VARCHAR2(6 BYTE), 
+    "SCHUL_NM" VARCHAR2(160 BYTE), 
+    "ORG_RDNMA" VARCHAR2(200 BYTE), 
+    "ORG_TELNO" VARCHAR2(20 BYTE), 
+    "HMPG_ADRES" VARCHAR2(300 BYTE), 
+    "FOAS_MEMRD" VARCHAR2(30 BYTE), 
+    "WRITE_DATE" DATE, 
+    "SCHUL_KND_SC_NM" VARCHAR2(200 BYTE), 
+    "LCTN_SC_NM" VARCHAR2(200 BYTE), 
+    "FOND_SC_NM" VARCHAR2(200 BYTE), 
+    "ATPT_OFCDC_SC_NM" VARCHAR2(100 BYTE)
+) ;
 
-CREATE SEQUENCE seq_post;
-CREATE SEQUENCE seq_member;
-CREATE SEQUENCE seq_comments;
-CREATE SEQUENCE seq_office_of_education;
-CREATE SEQUENCE seq_board;
-CREATE SEQUENCE seq_category;
+--------------------------------------------------------
+--  DDL for Table POST
+--------------------------------------------------------
 
-DROP TABLE comments;
-DROP TABLE post;
-DROP TABLE category;﻿
-DROP TABLE board;
-DROP TABLE member;
-DROP TABLE office_of_education;
+CREATE TABLE "POST" 
+(	"POST_ID" NUMBER, 
+  "TITLE" VARCHAR2(200 BYTE), 
+  "ANNOUNCEMENT_YN" VARCHAR2(1 BYTE) DEFAULT '0', 
+  "COMMENTS_YN" VARCHAR2(1 BYTE) DEFAULT '1', 
+  "VIEW_CNT" NUMBER DEFAULT 0, 
+  "WRITE_TIME" DATE DEFAULT sysdate, 
+  "CATEGORY_ID" NUMBER, 
+  "CONTENT" VARCHAR2(4000 BYTE), 
+  "MEMBER_ID" VARCHAR2(50 BYTE), 
+  "GOOD" NUMBER DEFAULT 0
+) ;
 
-CREATE TABLE office_of_education (
-	ATPT_OFCDC_SC_CODE	varchar2(3)	PRIMARY KEY,
-	ATPT_OFCDC_SC_NM	varchar2(50)	NOT NULL
-);
+--------------------------------------------------------
+--  DDL for Table OFFICE_OF_EDUCATION
+--------------------------------------------------------
 
-CREATE TABLE member (
-	member_id	number	PRIMARY KEY,
-	userid	varchar2(20)	NOT NULL CONSTRAINT uq_member_userid UNIQUE,
-	passwd	varchar2(20)	NOT NULL,
-	name	varchar2(30)	NOT NULL,
-	email	VARCHAR(100)	NOT NULL CONSTRAINT uq_member_email UNIQUE,
-	SD_SCHUL_CODE	varchar2(20)	NOT NULL,
-	SCHUL_NM	varchar2(100)	NOT NULL,
-  grade number,
-  class number,
-	ATPT_OFCDC_SC_CODE	varchar2(3)	NOT NULL,
-  CONSTRAINT fk_member_ATPT_OFCDC_SC_CODE foreign KEY(ATPT_OFCDC_SC_CODE) references office_of_education (ATPT_OFCDC_SC_CODE);
-);
+CREATE TABLE "OFFICE_OF_EDUCATION" 
+(	"ATPT_OFCDC_SC_CODE" VARCHAR2(3 BYTE), 
+  "ATPT_OFCDC_SC_NM" VARCHAR2(50 BYTE)
+) ;
 
-CREATE TABLE board (
-	board_id	number	PRIMARY KEY,
-	board_name	varchar2(100)	NOT NULL
-);
+--------------------------------------------------------
+--  DDL for Table MEMBER_DATA
+--------------------------------------------------------
 
-CREATE TABLE category (
-	category_id	number	PRIMARY KEY,
-	category_name	varchar2(80)	NOT NULL,
-  board_id number NOT NULL,
-  CONSTRAINT fk_category_board_id foreign key(board_id) references board(board_id)
-);
+CREATE TABLE "MEMBER_DATA" 
+(	"ID" VARCHAR2(50 BYTE), 
+  "PWD" VARCHAR2(70 BYTE), 
+  "NAME" VARCHAR2(50 BYTE), 
+  "EMAIL" VARCHAR2(150 BYTE), 
+  "EDUCATION" VARCHAR2(200 BYTE), 
+  "SCHOOL" VARCHAR2(200 BYTE), 
+  "EDUCATION_CODE" VARCHAR2(50 BYTE), 
+  "SCHOOL_CODE" VARCHAR2(50 BYTE), 
+  "USERGRADE" VARCHAR2(50 BYTE), 
+  "USERCLASS" VARCHAR2(50 BYTE), 
+  "ROLE" VARCHAR2(100 BYTE) DEFAULT 'ROLE_USER'
+) ;
 
-CREATE TABLE post (
-	post_id	number	PRIMARY KEY,
-	title	varchar2(200)	NOT NULL,
-	announcement_yn	varchar2(1)	DEFAULT '0'NOT NULL,
-	comments_yn	varchar2(1)	DEFAULT '1' NOT NULL,
-	view_cnt	number	DEFAULT 0 NOT NULL	,
-	good	number	DEFAULT 0 NOT NULL	,
-	write_time	date DEFAULT sysdate NOT NULL,
-	category_id	number	NOT NULL,
-  content varchar2(4000) NOT NULL,
-  member_id number NOT NULL,
-  CONSTRAINT ck_announcement_yn CHECK(announcement_yn IN ('0', '1')),
-  CONSTRAINT ck_comments_yn CHECK(comments_yn IN ('0', '1')),
-  CONSTRAINT fk_post_category_id foreign KEY(category_id) references category(category_id) ON DELETE CASCADE,
-  CONSTRAINT fk_member_member_id foreign KEY(member_id) references member (member_id) ON DELETE CASCADE
-);
+--------------------------------------------------------
+--  DDL for Table LIKETABLE
+--------------------------------------------------------
 
-CREATE TABLE comments (
-	comment_id	number	PRIMARY KEY,
-	parent_comment_id	number	NULL,
-	member_id	number	NOT NULL,
-	post_id	number	NOT NULL,
-  CONSTRAINT fk_comments_parent_member_id foreign KEY(parent_comment_id) references comments (comment_id) ON DELETE CASCADE,
-  CONSTRAINT fk_comments_member_id foreign KEY(member_id) references member (member_id) ON DELETE CASCADE,
-  CONSTRAINT fk_comments_post_id foreign KEY(post_id) references post (post_id) ON DELETE CASCADE
-);
+CREATE TABLE "LIKETABLE" 
+(	"MEMBER_ID" VARCHAR2(50 BYTE), 
+  "POST_ID" NUMBER, 
+  "GOOD" NUMBER DEFAULT 0
+) ;
 
-DROP TABLE school;
-CREATE TABLE school (
-   SD_SCHUL_CODE   number   primary key,
-   ATPT_OFCDC_SC_CODE   varchar2(3)   NOT NULL,
-   SCHUL_NM   varchar2(100)   NOT NULL,
-   ORG_RDNMA   varchar2(200)   NOT NULL,
-   ORG_TELNO   varchar2(14)   NULL,
-   HMPG_ADRES   varchar2(200)   NULL,
-   FOAS_MEMRD   date   NOT NULL,
-   version   number   NULL
-);
+--------------------------------------------------------
+--  DDL for Table COMMENTS
+--------------------------------------------------------
 
-DROP TABLE school_schedule;
-CREATE TABLE school_schedule (
-   SD_SCHUL_CODE   number   NOT NULL,
-   AY   date   NULL,
-   AA_YMD   date   NULL,
-   EVENT_NM   varchar2(200)   NULL,
-   SBTR_DD_SC_NM   varchar2(100)   NULL,
-   version   number   NOT NULL
-);
+CREATE TABLE "COMMENTS" 
+(	"COMMENT_ID" NUMBER, 
+  "POST_ID" NUMBER, 
+  "COMMENT_CONTENTS" VARCHAR2(200 BYTE), 
+  "MEMBER_ID" VARCHAR2(50 BYTE), 
+  "PARENT_COMMENT_ID" NUMBER, 
+  "DEL_CHECK" NUMBER DEFAULT 0, 
+  "REPLY_TIME" DATE DEFAULT SYSDATE
+) ;
 
-DROP TABLE school_meal;
-CREATE TABLE school_meal (
-   SD_SCHUL_CODE   number   NOT NULL,
-   MLSV_YMD   date   NOT NULL,
-   DDISH_NM   varchar2(2000)   NULL,
-   ORPLC_INFO   varchar2(1000)   NULL,
-   CAL_INFO   varchar2(50)   NULL,
-   NTR_INFO   varchar2(1000)   NULL,
-   version   number   NULL
-);
+--------------------------------------------------------
+--  DDL for Table CATEGORY
+--------------------------------------------------------
 
-DROP TABLE shcool_timetable;
-CREATE TABLE shcool_timetable (
-   SD_SCHUL_CODE   number   NOT NULL,
-   AY   number   NULL,
-   CLRM_NM   varchar2(10)   NULL,
-   CLASS_NM   varchar2(10)   NULL,
-   PERIO   number   NULL,
-   Field4   varchar2(50)   NULL,
-   ALL_TI_YMD   date   NOT NULL,
-   version   number   NOT NULL
-);
+CREATE TABLE "CATEGORY" 
+(	"CATEGORY_ID" NUMBER, 
+  "CATEGORY_NAME" VARCHAR2(80 BYTE), 
+  "BOARD_ID" NUMBER
+) ;
 
-ALTER TABLE board
-ADD CONSTRAINT uq_board_board_category UNIQUE (board_category);
-   
-DELETE FROM office_of_education;
-INSERT INTO office_of_education(ATPT_OFCDC_SC_CODE, ATPT_OFCDC_SC_NM )
-  SELECT 'B10', '서울특별시' FROM DUAL UNION ALL 
-  SELECT 'C10', '부산광역시' FROM DUAL UNION ALL 
-  SELECT 'D10', '대구광역시' FROM DUAL UNION ALL 
-  SELECT 'E10', '인천광역시' FROM DUAL UNION ALL 
-  SELECT 'F10', '광주광역시' FROM DUAL UNION ALL 
-  SELECT 'G10', '대전광역시' FROM DUAL UNION ALL 
-  SELECT 'H10', '울산광역시' FROM DUAL UNION ALL 
-  SELECT 'I10', '세종특별자치도' FROM DUAL UNION ALL 
-  SELECT 'J10', '경기도' FROM DUAL UNION ALL 
-  SELECT 'K10', '강원특별자치도' FROM DUAL UNION ALL 
-  SELECT 'M10', '충청북도' FROM DUAL UNION ALL
-  SELECT 'N10', '충청남도' FROM DUAL UNION ALL
-  SELECT 'P10', '전라북도' FROM DUAL UNION ALL
-  SELECT 'Q10', '전라남도' FROM DUAL UNION ALL
-  SELECT 'R10', '경상북도' FROM DUAL UNION ALL
-  SELECT 'S10', '경상남도' FROM DUAL UNION ALL
-  SELECT 'T10', '제주특별자치도' FROM DUAL;
-SELECT * FROM office_of_education;
+--------------------------------------------------------
+--  DDL for Table BOARD
+--------------------------------------------------------
 
-DELETE FROM board;
-DELETE FROM category;
-INSERT INTO board VALUES (seq_board.nextval, '서울특별시');
-INSERT INTO category VALUES (seq_category.nextval, '자유게시판', seq_board.currval);
-INSERT INTO board VALUES (seq_board.nextval, '부산광역시');
-INSERT INTO category VALUES (seq_category.nextval, '자유게시판', seq_board.currval);
-INSERT INTO board VALUES (seq_board.nextval, '대구광역시');
-INSERT INTO category VALUES (seq_category.nextval, '자유게시판', seq_board.currval);
-INSERT INTO board VALUES (seq_board.nextval, '인천광역시');
-INSERT INTO category VALUES (seq_category.nextval, '자유게시판', seq_board.currval);
-INSERT INTO board VALUES (seq_board.nextval, '광주광역시');
-INSERT INTO category VALUES (seq_category.nextval, '자유게시판', seq_board.currval);
-INSERT INTO board VALUES (seq_board.nextval, '대전광역시');
-INSERT INTO category VALUES (seq_category.nextval, '자유게시판', seq_board.currval);
-INSERT INTO board VALUES (seq_board.nextval, '울산광역시');
-INSERT INTO category VALUES (seq_category.nextval, '자유게시판', seq_board.currval);
-INSERT INTO board VALUES (seq_board.nextval, '세종특별자치도');
-INSERT INTO category VALUES (seq_category.nextval, '자유게시판', seq_board.currval);
-INSERT INTO board VALUES (seq_board.nextval, '경기도');
-INSERT INTO category VALUES (seq_category.nextval, '자유게시판', seq_board.currval);
-INSERT INTO board VALUES (seq_board.nextval, '강원특별자치도');
-INSERT INTO category VALUES (seq_category.nextval, '자유게시판', seq_board.currval);
-INSERT INTO board VALUES (seq_board.nextval, '충청북도');
-INSERT INTO category VALUES (seq_category.nextval, '자유게시판', seq_board.currval);
-INSERT INTO board VALUES (seq_board.nextval, '충청남도');
-INSERT INTO category VALUES (seq_category.nextval, '자유게시판', seq_board.currval);
-INSERT INTO board VALUES (seq_board.nextval, '전라북도');
-INSERT INTO category VALUES (seq_category.nextval, '자유게시판', seq_board.currval);
-INSERT INTO board VALUES (seq_board.nextval, '전라남도');
-INSERT INTO category VALUES (seq_category.nextval, '자유게시판', seq_board.currval);
-INSERT INTO board VALUES (seq_board.nextval, '경상북도');
-INSERT INTO category VALUES (seq_category.nextval, '자유게시판', seq_board.currval);
-INSERT INTO board VALUES (seq_board.nextval, '경상남도');
-INSERT INTO category VALUES (seq_category.nextval, '자유게시판', seq_board.currval);
-INSERT INTO board VALUES (seq_board.nextval, '제주특별자치도');
-INSERT INTO category VALUES (seq_category.nextval, '자유게시판', seq_board.currval);
-SELECT * FROM board;
-SELECT * FROM category;
+CREATE TABLE "BOARD" 
+(	"BOARD_ID" NUMBER, 
+  "BOARD_NAME" VARCHAR2(100 BYTE)
+) ;
 
-desc post;
+--------------------------------------------------------
+--  Ref Constraints for Table POST
+--------------------------------------------------------
 
-commit;
+ALTER TABLE "POST" ADD CONSTRAINT "FK_POST_CATEGORY_ID" FOREIGN KEY ("CATEGORY_ID")
+  REFERENCES "CATEGORY" ("CATEGORY_ID") ON DELETE CASCADE ENABLE;
+ALTER TABLE "POST" ADD CONSTRAINT "FK_POST_MEMBER_ID" FOREIGN KEY ("MEMBER_ID")
+  REFERENCES "MEMBER_DATA" ("ID") ON DELETE CASCADE ENABLE;
+  
+--------------------------------------------------------
+--  Ref Constraints for Table LIKETABLE
+--------------------------------------------------------
+
+ALTER TABLE "LIKETABLE" ADD CONSTRAINT "FK_LIKE_MEMBER_ID" FOREIGN KEY ("MEMBER_ID")
+  REFERENCES "MEMBER_DATA" ("ID") ON DELETE CASCADE ENABLE;
+ALTER TABLE "LIKETABLE" ADD CONSTRAINT "FK_LIKE_POST_ID" FOREIGN KEY ("POST_ID")
+  REFERENCES "POST" ("POST_ID") ON DELETE CASCADE ENABLE;
+  
+--------------------------------------------------------
+--  Ref Constraints for Table COMMENTS
+--------------------------------------------------------
+
+ALTER TABLE "COMMENTS" ADD CONSTRAINT "FK_COMMENTS_PARENT_MEMBER_ID" FOREIGN KEY ("PARENT_COMMENT_ID")
+  REFERENCES "COMMENTS" ("COMMENT_ID") ON DELETE CASCADE ENABLE;
+ALTER TABLE "COMMENTS" ADD CONSTRAINT "FK_COMMENTS_POST_ID" FOREIGN KEY ("POST_ID")
+  REFERENCES "POST" ("POST_ID") ON DELETE CASCADE ENABLE;
+  
+--------------------------------------------------------
+--  Ref Constraints for Table CATEGORY
+--------------------------------------------------------
+
+ALTER TABLE "CATEGORY" ADD CONSTRAINT "FK_CATEGORY_BOARD_ID" FOREIGN KEY ("BOARD_ID")
+  REFERENCES "BOARD" ("BOARD_ID") ENABLE;
+
+--------------------------------------------------------
+--  Constraints for Table BOARD
+--------------------------------------------------------
+
+ALTER TABLE "BOARD" ADD PRIMARY KEY ("BOARD_ID") ENABLE;
+ALTER TABLE "BOARD" MODIFY ("BOARD_NAME" NOT NULL ENABLE);
+
+--------------------------------------------------------
+--  Constraints for Table CATEGORY
+--------------------------------------------------------
+
+ALTER TABLE "CATEGORY" ADD PRIMARY KEY ("CATEGORY_ID") ENABLE;
+ALTER TABLE "CATEGORY" MODIFY ("BOARD_ID" NOT NULL ENABLE);
+ALTER TABLE "CATEGORY" MODIFY ("CATEGORY_NAME" NOT NULL ENABLE);
+
+--------------------------------------------------------
+--  Constraints for Table COMMENTS
+--------------------------------------------------------
+
+ALTER TABLE "COMMENTS" MODIFY ("COMMENT_CONTENTS" NOT NULL ENABLE);
+ALTER TABLE "COMMENTS" ADD PRIMARY KEY ("COMMENT_ID") ENABLE;
+ALTER TABLE "COMMENTS" MODIFY ("POST_ID" NOT NULL ENABLE);
+ALTER TABLE "COMMENTS" ADD CONSTRAINT "BOOLEAN_DEL_CK" CHECK (del_check in(0, 1)) ENABLE;
+
+--------------------------------------------------------
+--  Constraints for Table LIKETABLE
+--------------------------------------------------------
+
+ALTER TABLE "LIKETABLE" ADD UNIQUE ("MEMBER_ID", "POST_ID") ENABLE;
+ALTER TABLE "LIKETABLE" ADD CHECK (good in(0,1)) ENABLE;
+ALTER TABLE "LIKETABLE" MODIFY ("GOOD" NOT NULL ENABLE);
+ALTER TABLE "LIKETABLE" MODIFY ("POST_ID" NOT NULL ENABLE);
+ALTER TABLE "LIKETABLE" MODIFY ("MEMBER_ID" NOT NULL ENABLE);
+
+--------------------------------------------------------
+--  Constraints for Table MEMBER_DATA
+--------------------------------------------------------
+
+ALTER TABLE "MEMBER_DATA" ADD UNIQUE ("EMAIL") ENABLE;
+ALTER TABLE "MEMBER_DATA" ADD PRIMARY KEY ("ID") ENABLE;
+ALTER TABLE "MEMBER_DATA" MODIFY ("USERCLASS" NOT NULL ENABLE);
+ALTER TABLE "MEMBER_DATA" MODIFY ("USERGRADE" NOT NULL ENABLE);
+ALTER TABLE "MEMBER_DATA" MODIFY ("SCHOOL_CODE" NOT NULL ENABLE);
+ALTER TABLE "MEMBER_DATA" MODIFY ("EDUCATION_CODE" NOT NULL ENABLE);
+ALTER TABLE "MEMBER_DATA" MODIFY ("SCHOOL" NOT NULL ENABLE);
+ALTER TABLE "MEMBER_DATA" MODIFY ("EDUCATION" NOT NULL ENABLE);
+ALTER TABLE "MEMBER_DATA" MODIFY ("NAME" NOT NULL ENABLE);
+ALTER TABLE "MEMBER_DATA" MODIFY ("PWD" NOT NULL ENABLE);
+
+--------------------------------------------------------
+--  Constraints for Table OFFICE_OF_EDUCATION
+--------------------------------------------------------
+
+ALTER TABLE "OFFICE_OF_EDUCATION" ADD PRIMARY KEY ("ATPT_OFCDC_SC_CODE") ENABLE;
+ALTER TABLE "OFFICE_OF_EDUCATION" MODIFY ("ATPT_OFCDC_SC_NM" NOT NULL ENABLE);
+
+--------------------------------------------------------
+--  Constraints for Table POST
+--------------------------------------------------------
+
+ALTER TABLE "POST" ADD PRIMARY KEY ("POST_ID") ENABLE;
+ALTER TABLE "POST" ADD CONSTRAINT "CK_COMMENTS_YN" CHECK (comments_yn IN ('0', '1')) ENABLE;
+ALTER TABLE "POST" ADD CONSTRAINT "CK_ANNOUNCEMENT_YN" CHECK (announcement_yn IN ('0', '1')) ENABLE;
+ALTER TABLE "POST" MODIFY ("CONTENT" NOT NULL ENABLE);
+ALTER TABLE "POST" MODIFY ("CATEGORY_ID" NOT NULL ENABLE);
+ALTER TABLE "POST" MODIFY ("WRITE_TIME" NOT NULL ENABLE);
+ALTER TABLE "POST" MODIFY ("GOOD" NOT NULL ENABLE);
+ALTER TABLE "POST" MODIFY ("VIEW_CNT" NOT NULL ENABLE);
+ALTER TABLE "POST" MODIFY ("COMMENTS_YN" NOT NULL ENABLE);
+ALTER TABLE "POST" MODIFY ("ANNOUNCEMENT_YN" NOT NULL ENABLE);
+ALTER TABLE "POST" MODIFY ("TITLE" NOT NULL ENABLE);
+
+
+
 ```
